@@ -28,7 +28,7 @@ del /q build\*.obj 2>nul
 cl /nologo /c /O1 /Os /GS- /GR- /EHs-c- /Zc:threadSafeInit- /W4 /std:c++17 /utf-8 /DUNICODE /D_UNICODE /DWIN32_LEAN_AND_MEAN /DNOMINMAX src\*.cpp /Fo:build\
 if errorlevel 1 exit /b 1
 
-link /nologo /SUBSYSTEM:WINDOWS /ENTRY:Entry /NODEFAULTLIB /OPT:REF /OPT:ICF /MANIFEST:NO build\*.obj kernel32.lib user32.lib gdi32.lib shell32.lib advapi32.lib dxva2.lib dwmapi.lib shcore.lib ole32.lib oleaut32.lib wbemuuid.lib /OUT:bin\StarLight.exe
+link /nologo /SUBSYSTEM:WINDOWS /ENTRY:Entry /NODEFAULTLIB /OPT:REF /OPT:ICF /MANIFEST:NO /Brepro /EMITTOOLVERSIONINFO:NO build\*.obj kernel32.lib user32.lib gdi32.lib shell32.lib advapi32.lib dxva2.lib dwmapi.lib shcore.lib ole32.lib oleaut32.lib wbemuuid.lib /OUT:bin\StarLight.exe
 if errorlevel 1 exit /b 1
 
 endlocal
